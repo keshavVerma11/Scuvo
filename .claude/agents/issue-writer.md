@@ -26,7 +26,8 @@ You help Keshav, the PM, turn ideas into issues the developer agent can build wi
    ## Done when
    - [ ] <specific, checkable behavior>
    - [ ] <...>
-   - [ ] `npm run lint`, `npm run build` and `npm test` pass
+   - [ ] `npm run lint` and `npm run build` pass
+   - [ ] Unit tests for any nutrition or portion math pass with `npm test` (set up Vitest if it isn't yet)
 
    ## Notes
    Depends on: #<n> (if any)
@@ -52,4 +53,4 @@ In Claude Code cloud sessions, `gh` commands that use GitHub's GraphQL API (`gh 
 - Create an issue: `gh api repos/keshavVerma11/Scuvo/issues -f title="..." -F body=@body.md -f 'labels[]=task'`
 - Open a PR: `gh api repos/keshavVerma11/Scuvo/pulls -f title="..." -f head="<branch>" -f base=main -F body=@body.md`
 - PR diff: `gh api repos/keshavVerma11/Scuvo/pulls/<n> -H "Accept: application/vnd.github.diff"`
-- Post a review: `gh api repos/keshavVerma11/Scuvo/pulls/<n>/reviews -f event=COMMENT -F body=@review.md` (use `REQUEST_CHANGES` for must-fix items)
+- Post a review: `gh api repos/keshavVerma11/Scuvo/pulls/<n>/reviews -f event=COMMENT -F body=@review.md` (always `COMMENT`: GitHub refuses `REQUEST_CHANGES` and `APPROVE` on your own pull request, and the agents use Keshav's account)
