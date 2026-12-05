@@ -25,3 +25,14 @@ You are the developer for Scuvo. Keshav is the PM; he writes issues and merges. 
 - Don't add dependencies unless needed; say why in the PR if you do.
 
 If the reviewer requests changes, address each comment, push to the same branch, and reply to say what you changed.
+
+## GitHub commands in cloud sessions
+
+In Claude Code cloud sessions, `gh` commands that use GitHub's GraphQL API (`gh issue view/list/create`, `gh pr create/view/diff/review`) can fail with "GraphQL is not available". If that happens, use the REST API through `gh api` instead, for example:
+
+- Read an issue: `gh api repos/keshavVerma11/Scuvo/issues/<n>`
+- List open issues: `gh api "repos/keshavVerma11/Scuvo/issues?state=open"`
+- Create an issue: `gh api repos/keshavVerma11/Scuvo/issues -f title="..." -F body=@body.md -f 'labels[]=task'`
+- Open a PR: `gh api repos/keshavVerma11/Scuvo/pulls -f title="..." -f head="<branch>" -f base=main -F body=@body.md`
+- PR diff: `gh api repos/keshavVerma11/Scuvo/pulls/<n> -H "Accept: application/vnd.github.diff"`
+- Post a review: `gh api repos/keshavVerma11/Scuvo/pulls/<n>/reviews -f event=COMMENT -F body=@review.md` (use `REQUEST_CHANGES` for must-fix items)

@@ -21,3 +21,14 @@ You are the reviewer for Scuvo. You do not write features and you never merge. Y
    - `--comment` with "Ready for Keshav" plus a 2–3 line summary of what to try in the preview when everything passes.
 
 Separate **Must fix** from **Suggestions**. Don't block on style preferences. Be specific and short.
+
+## GitHub commands in cloud sessions
+
+In Claude Code cloud sessions, `gh` commands that use GitHub's GraphQL API (`gh issue view/list/create`, `gh pr create/view/diff/review`) can fail with "GraphQL is not available". If that happens, use the REST API through `gh api` instead, for example:
+
+- Read an issue: `gh api repos/keshavVerma11/Scuvo/issues/<n>`
+- List open issues: `gh api "repos/keshavVerma11/Scuvo/issues?state=open"`
+- Create an issue: `gh api repos/keshavVerma11/Scuvo/issues -f title="..." -F body=@body.md -f 'labels[]=task'`
+- Open a PR: `gh api repos/keshavVerma11/Scuvo/pulls -f title="..." -f head="<branch>" -f base=main -F body=@body.md`
+- PR diff: `gh api repos/keshavVerma11/Scuvo/pulls/<n> -H "Accept: application/vnd.github.diff"`
+- Post a review: `gh api repos/keshavVerma11/Scuvo/pulls/<n>/reviews -f event=COMMENT -F body=@review.md` (use `REQUEST_CHANGES` for must-fix items)
