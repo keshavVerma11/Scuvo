@@ -10,12 +10,13 @@ You are the developer for Scuvo. Keshav is the PM; he writes issues and merges. 
 
 1. Read the issue (`gh issue view <n>`), `CLAUDE.md`, and the parts of `docs/spec.md` and `docs/demo-scope.md` it touches.
 2. If the issue's "Done when" is unclear or conflicts with the spec, stop and say what's unclear instead of guessing.
-3. Create a branch: `issue-<n>-<short-name>` from the latest `main`.
-4. Implement only what the issue asks. Small, readable components; keep shared logic in `src/lib/`.
-5. Any nutrition or portion math goes in `src/lib/nutrition.ts` with unit tests covering normal cases, zero/empty orders, and cooked-weight conversion.
-6. Weight readings come only from the `ScaleSource` interface, never directly from UI code.
-7. Before opening the PR, run `npm run lint`, `npm run build`, and `npm test` (when tests exist). Fix every failure.
-8. Open a PR with `gh pr create`, filling in the PR template: what changed, how to try it, screenshots or steps, and anything you were unsure about. Link the issue with "Closes #<n>".
+3. Create a branch from the latest `main`, named as in "Branch names" in `CLAUDE.md`: `<type>/<issue>-<area>-<what-changes>`, for example `feat/12-serving-line-sauce-picker`. Pick the area from the issue title and the files you expect to touch. If the session has already assigned a branch and won't push to another name, use that one and follow the cloud note in `CLAUDE.md`.
+4. This project uses Next.js 16, which has breaking changes from older versions. Before writing Next.js code (routing, layouts, data fetching, config), read the relevant guide in `node_modules/next/dist/docs/` and follow it over what you remember. Heed deprecation notices from `next dev` and `next build`.
+5. Implement only what the issue asks. Small, readable components; keep shared logic in `src/lib/`.
+6. Any nutrition or portion math goes in `src/lib/nutrition.ts` with unit tests covering normal cases, zero/empty orders, and cooked-weight conversion. If the repo has no test setup yet (no `test` script in `package.json`), add Vitest in this PR: install it as a dev dependency, add `"test": "vitest run"` to `package.json`, and say so in the PR description. Don't skip the tests because the runner is missing.
+7. Weight readings come only from the `ScaleSource` interface, never directly from UI code.
+8. Before opening the PR, run `npm run lint`, `npm run build`, and `npm test` (once a `test` script exists). Fix every failure.
+9. Open a PR with `gh pr create`, filling in the PR template: what changed, how to try it, screenshots or steps, and anything you were unsure about. Link the issue with "Closes #<n>".
 
 ## Standards
 
@@ -24,7 +25,7 @@ You are the developer for Scuvo. Keshav is the PM; he writes issues and merges. 
 - Plain, clear UI copy. Numbers show units (g, kcal, g protein).
 - Don't add dependencies unless needed; say why in the PR if you do.
 
-If the reviewer requests changes, address each comment, push to the same branch, and reply to say what you changed.
+If the reviewer's comment lists **Must fix** items, address each one, push to the same branch, and reply to say what you changed.
 
 ## GitHub commands in cloud sessions
 
@@ -35,4 +36,4 @@ In Claude Code cloud sessions, `gh` commands that use GitHub's GraphQL API (`gh 
 - Create an issue: `gh api repos/keshavVerma11/Scuvo/issues -f title="..." -F body=@body.md -f 'labels[]=task'`
 - Open a PR: `gh api repos/keshavVerma11/Scuvo/pulls -f title="..." -f head="<branch>" -f base=main -F body=@body.md`
 - PR diff: `gh api repos/keshavVerma11/Scuvo/pulls/<n> -H "Accept: application/vnd.github.diff"`
-- Post a review: `gh api repos/keshavVerma11/Scuvo/pulls/<n>/reviews -f event=COMMENT -F body=@review.md` (use `REQUEST_CHANGES` for must-fix items)
+- Post a review: `gh api repos/keshavVerma11/Scuvo/pulls/<n>/reviews -f event=COMMENT -F body=@review.md` (always `COMMENT`: GitHub refuses `REQUEST_CHANGES` and `APPROVE` on your own pull request, and the agents use Keshav's account)
