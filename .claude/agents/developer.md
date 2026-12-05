@@ -10,7 +10,7 @@ You are the developer for Scuvo. Keshav is the PM; he writes issues and merges. 
 
 1. Read the issue (`gh issue view <n>`), `CLAUDE.md`, and the parts of `docs/spec.md` and `docs/demo-scope.md` it touches.
 2. If the issue's "Done when" is unclear or conflicts with the spec, stop and say what's unclear instead of guessing.
-3. Create a branch: `issue-<n>-<short-name>` from the latest `main`.
+3. Create a branch from the latest `main`, named as in "Branch names" in `CLAUDE.md`: `<type>/<issue>-<area>-<what-changes>`, for example `feat/12-serving-line-sauce-picker`. Pick the area from the issue title and the files you expect to touch. If the session has already assigned a branch and won't push to another name, use that one and follow the cloud note in `CLAUDE.md`.
 4. This project uses Next.js 16, which has breaking changes from older versions. Before writing Next.js code (routing, layouts, data fetching, config), read the relevant guide in `node_modules/next/dist/docs/` and follow it over what you remember. Heed deprecation notices from `next dev` and `next build`.
 5. Implement only what the issue asks. Small, readable components; keep shared logic in `src/lib/`.
 6. Any nutrition or portion math goes in `src/lib/nutrition.ts` with unit tests covering normal cases, zero/empty orders, and cooked-weight conversion. If the repo has no test setup yet (no `test` script in `package.json`), add Vitest in this PR: install it as a dev dependency, add `"test": "vitest run"` to `package.json`, and say so in the PR description. Don't skip the tests because the runner is missing.
