@@ -21,7 +21,7 @@ Open http://localhost:3000.
 
 ## How work happens
 
-1. Keshav writes an issue using the **Task** template.
+1. Keshav writes an issue using the **Task** template, or describes the idea to the `issue-writer` agent, which drafts it and files it after his OK.
 2. In Claude Code (desktop app Code tab or terminal), ask the `developer` agent to work on it. It opens a PR.
 3. Ask the `reviewer` agent to review the PR (or enable automatic review, see `.github/workflows/claude-review.yml`).
 4. Keshav checks the Vercel preview and merges.

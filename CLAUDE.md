@@ -41,5 +41,6 @@ A clickable web demo with a **simulated scale** (no hardware yet). Five screens:
 
 - `developer` (`.claude/agents/developer.md`) — builds an issue end to end and opens a PR
 - `reviewer` (`.claude/agents/reviewer.md`) — reviews a PR against the spec and this file
+- `issue-writer` (`.claude/agents/issue-writer.md`) — turns Keshav's feature ideas into issues, filed only after his OK
 
-Keshav is the PM: he writes issues and merges PRs. Agents never merge.
+Keshav is the PM: he decides what goes into issues and merges PRs. Agents never merge.
