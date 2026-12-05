@@ -93,7 +93,7 @@ export function recipeTotals(recipe: BatchRecipe): Macros {
   return recipe.ingredients.reduce((total, ingredient) => {
     assertValidMacros(ingredient.macros, ingredient.name);
     return addMacros(total, ingredient.macros);
-  }, ZERO_MACROS);
+  }, { ...ZERO_MACROS });
 }
 
 /**
@@ -113,12 +113,14 @@ export function perGramFromRecipe(recipe: BatchRecipe): Macros {
 /** Nutrition of one scoop: grams × per-gram value. */
 export function scoopMacros(scoop: OrderScoop): Macros {
   assertNonNegative(scoop.grams, "Scoop grams");
+  assertValidMacros(scoop.perGram, "Scoop per-gram");
   return mapMacros(scoop.perGram, (v) => v * scoop.grams);
 }
 
 /** Nutrition of a counted item line: count × per-unit value. */
 export function countedItemMacros(item: OrderCountedItem): Macros {
   assertNonNegative(item.count, "Item count");
+  assertValidMacros(item.perUnit, "Item per-unit");
   return mapMacros(item.perUnit, (v) => v * item.count);
 }
 
@@ -126,5 +128,5 @@ export function countedItemMacros(item: OrderCountedItem): Macros {
 export function orderTotals(order: Order): Macros {
   const fromScoops = order.scoops.map(scoopMacros);
   const fromItems = order.countedItems.map(countedItemMacros);
-  return [...fromScoops, ...fromItems].reduce(addMacros, ZERO_MACROS);
+  return [...fromScoops, ...fromItems].reduce(addMacros, { ...ZERO_MACROS });
 }

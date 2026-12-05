@@ -4,6 +4,8 @@ import {
   type Macros,
   orderTotals,
   perGramFromRecipe,
+  ZERO_MACROS,
+  countedItemMacros,
   recipeTotals,
   scoopMacros,
 } from "./nutrition";
@@ -36,6 +38,14 @@ describe("recipeTotals", () => {
     expect(recipeTotals({ ingredients: [], cookedWeightGrams: 100 })).toEqual(
       m(0, 0, 0, 0),
     );
+  });
+
+  it("returns a fresh, mutable object for an empty recipe (not the shared ZERO_MACROS)", () => {
+    const totals = recipeTotals({ ingredients: [], cookedWeightGrams: 100 });
+    expect(totals).not.toBe(ZERO_MACROS);
+    expect(Object.isFrozen(totals)).toBe(false);
+    totals.calories = 5;
+    expect(ZERO_MACROS.calories).toBe(0);
   });
 });
 
@@ -104,6 +114,14 @@ describe("orderTotals", () => {
     expect(orderTotals({ scoops: [], countedItems: [] })).toEqual(m(0, 0, 0, 0));
   });
 
+  it("returns a fresh, mutable object for an empty order (not the shared ZERO_MACROS)", () => {
+    const totals = orderTotals({ scoops: [], countedItems: [] });
+    expect(totals).not.toBe(ZERO_MACROS);
+    expect(Object.isFrozen(totals)).toBe(false);
+    totals.protein = 5;
+    expect(ZERO_MACROS.protein).toBe(0);
+  });
+
   it("sums grams × per-gram value over scoops", () => {
     const totals = orderTotals({
       scoops: [
@@ -163,6 +181,31 @@ describe("orderTotals", () => {
     ).toThrow(RangeError);
     expect(() =>
       orderTotals({ scoops: [], countedItems: [{ count: -1, perUnit: chips }] }),
+    ).toThrow(RangeError);
+  });
+
+  it("rejects negative or non-finite per-gram values on a scoop", () => {
+    expect(() => scoopMacros({ grams: 100, perGram: m(-1, 0, 0, 0) })).toThrow(RangeError);
+    expect(() => scoopMacros({ grams: 100, perGram: m(1, Number.NaN, 0, 0) })).toThrow(
+      RangeError,
+    );
+    expect(() =>
+      orderTotals({
+        scoops: [{ grams: 100, perGram: m(1, 0, 0, Number.POSITIVE_INFINITY) }],
+        countedItems: [],
+      }),
+    ).toThrow(RangeError);
+  });
+
+  it("rejects negative or non-finite per-unit values on a counted item", () => {
+    expect(() => countedItemMacros({ count: 1, perUnit: m(300, -8, 50, 8) })).toThrow(
+      RangeError,
+    );
+    expect(() =>
+      countedItemMacros({ count: 1, perUnit: m(300, 8, Number.NaN, 8) }),
+    ).toThrow(RangeError);
+    expect(() =>
+      orderTotals({ scoops: [], countedItems: [{ count: 2, perUnit: m(250, 3.5, 32, -12) }] }),
     ).toThrow(RangeError);
   });
 });

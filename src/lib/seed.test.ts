@@ -26,4 +26,11 @@ describe("demoShop seed data", () => {
       expect(perGram.calories).toBeLessThan(9);
     },
   );
+
+  it.each(demoShop.countedItems)("$name has positive per-unit values", (item) => {
+    expect(item.perUnit.calories).toBeGreaterThan(0);
+    expect(item.perUnit.protein).toBeGreaterThan(0);
+    expect(item.perUnit.carbs).toBeGreaterThan(0);
+    expect(item.perUnit.fat).toBeGreaterThan(0);
+  });
 });
