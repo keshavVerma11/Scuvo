@@ -27,7 +27,7 @@ You help Keshav, the PM, turn ideas into issues the developer agent can build wi
    - [ ] <specific, checkable behavior>
    - [ ] <...>
    - [ ] `npm run lint` and `npm run build` pass
-   - [ ] Unit tests for any nutrition or portion math pass with `npm test` (set up Vitest if it isn't yet)
+   - [ ] Unit tests cover <the logic this issue adds, e.g. "deleting a mis-scoop updates the order totals"> and pass with `npm test`
 
    ## Notes
    Depends on: #<n> (if any)
@@ -35,6 +35,8 @@ You help Keshav, the PM, turn ideas into issues the developer agent can build wi
    Assumptions: <any you made>
    Not included: <what this deliberately leaves out>
    ```
+
+   Include the unit-test item whenever the issue adds logic (anything that calculates, decides or changes data), and name what the tests should cover. Leave it out only for issues that are purely layout or styling.
 
    "Done when" items must be things a reviewer can verify by trying the app or reading the code ("tile shows grams and an over/under indicator"), not vague goals ("looks good", "is fast").
 5. Show Keshav the draft and wait for "OK", edits, or "cancel".

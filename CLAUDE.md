@@ -25,7 +25,7 @@ A clickable web demo with a **simulated scale** (no hardware yet). Five screens:
 - `npm run dev` — local dev server
 - `npm run build` — production build (must pass before a PR)
 - `npm run lint` — ESLint (must pass before a PR)
-- `npm test` — unit tests (add Vitest when the first logic lands)
+- `npm test` — unit tests (Vitest)
 
 ## Rules
 
@@ -36,6 +36,7 @@ A clickable web demo with a **simulated scale** (no hardware yet). Five screens:
 5. One issue per branch and PR. Keep PRs small. Name branches so anyone scanning the branch list knows what each one is without opening it (see "Branch names" below).
 6. Don't add features that aren't in the issue. If something in the spec is unclear, ask in the PR description instead of guessing.
 7. No secrets in the repo.
+8. **Any logic gets unit tests**, not only nutrition math. Logic means code that calculates, decides or changes data: order state, portion guides, report numbers, the scale. Keep it in plain functions (usually in `src/lib/`) so it can be tested without rendering a screen. Pure layout and styling don't need tests; the Vercel preview covers those.
 
 ## Branch names
 
