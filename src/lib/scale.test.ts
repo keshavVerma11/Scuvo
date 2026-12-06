@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_BIAS, type ScaleSource, SimulatedScale } from "./scale";
+import { describeBias, MAX_BIAS, type ScaleSource, SimulatedScale } from "./scale";
 
 const chickenTool = { id: "chicken", targetGrams: 120 };
 
@@ -44,5 +44,23 @@ describe("SimulatedScale", () => {
   it("can be used through the ScaleSource interface", async () => {
     const source: ScaleSource = new SimulatedScale({ random: () => 0.5 });
     expect((await source.readServing({ id: "rice", targetGrams: 150 })).grams).toBe(150);
+  });
+});
+
+describe("describeBias", () => {
+  it("describes no bias, over and under", () => {
+    expect(describeBias(0)).toBe("Aiming at target");
+    expect(describeBias(0.2)).toBe("Aiming 20% over target");
+    expect(describeBias(-0.15)).toBe("Aiming 15% under target");
+  });
+
+  it("rounds to whole percents and clamps to ±MAX_BIAS", () => {
+    expect(describeBias(0.004)).toBe("Aiming at target");
+    expect(describeBias(3)).toBe("Aiming 50% over target");
+    expect(describeBias(-3)).toBe("Aiming 50% under target");
+  });
+
+  it("treats invalid input as no bias", () => {
+    expect(describeBias(Number.NaN)).toBe("Aiming at target");
   });
 });
