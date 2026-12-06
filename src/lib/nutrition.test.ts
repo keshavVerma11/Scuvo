@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   type BatchRecipe,
+  classifyPortion,
   type Macros,
   orderTotals,
   perGramFromRecipe,
@@ -207,5 +208,37 @@ describe("orderTotals", () => {
     expect(() =>
       orderTotals({ scoops: [], countedItems: [{ count: 2, perUnit: m(250, 3.5, 32, -12) }] }),
     ).toThrow(RangeError);
+  });
+});
+
+describe("classifyPortion", () => {
+  it("is on target at the target and at the edges of the ±10% tolerance", () => {
+    expect(classifyPortion(120, 120)).toBe("on-target");
+    expect(classifyPortion(108, 120)).toBe("on-target");
+    expect(classifyPortion(132, 120)).toBe("on-target");
+  });
+
+  it("is under below the tolerance and over above it", () => {
+    expect(classifyPortion(107, 120)).toBe("under");
+    expect(classifyPortion(133, 120)).toBe("over");
+  });
+
+  it("treats an empty scoop (0 g) as under", () => {
+    expect(classifyPortion(0, 120)).toBe("under");
+  });
+
+  it("uses a custom tolerance, including zero", () => {
+    expect(classifyPortion(110, 100, 0.2)).toBe("on-target");
+    expect(classifyPortion(101, 100, 0)).toBe("over");
+    expect(classifyPortion(100, 100, 0)).toBe("on-target");
+  });
+
+  it("rejects invalid grams, targets and tolerances", () => {
+    expect(() => classifyPortion(-1, 120)).toThrow(RangeError);
+    expect(() => classifyPortion(Number.NaN, 120)).toThrow(RangeError);
+    expect(() => classifyPortion(100, 0)).toThrow(RangeError);
+    expect(() => classifyPortion(100, -5)).toThrow(RangeError);
+    expect(() => classifyPortion(100, Number.POSITIVE_INFINITY)).toThrow(RangeError);
+    expect(() => classifyPortion(100, 120, -0.1)).toThrow(RangeError);
   });
 });

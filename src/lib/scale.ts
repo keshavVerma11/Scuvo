@@ -87,3 +87,13 @@ export class SimulatedScale implements ScaleSource {
     return { toolId: tool.id, grams, takenAt: this.now() };
   }
 }
+
+/**
+ * Plain-language label for a simulated-scale bias, for the presenter slider.
+ * 0.2 → "Aiming 20% over target"; -0.1 → "Aiming 10% under target".
+ */
+export function describeBias(bias: number): string {
+  const percent = Math.round(clampBias(bias) * 100);
+  if (percent === 0) return "Aiming at target";
+  return `Aiming ${Math.abs(percent)}% ${percent > 0 ? "over" : "under"} target`;
+}

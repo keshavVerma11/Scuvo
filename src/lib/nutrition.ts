@@ -130,3 +130,34 @@ export function orderTotals(order: Order): Macros {
   const fromItems = order.countedItems.map(countedItemMacros);
   return [...fromScoops, ...fromItems].reduce(addMacros, { ...ZERO_MACROS });
 }
+
+/** How a serving compares with its target portion. */
+export type PortionStatus = "under" | "on-target" | "over";
+
+/**
+ * How far a serving may land from the target and still count as on target,
+ * as a fraction of the target. 0.1 means within ±10%.
+ */
+export const PORTION_TOLERANCE = 0.1;
+
+/**
+ * Classify a serving against its target portion (the under / on target / over
+ * guide). Within ±tolerance of the target (inclusive) is on target.
+ */
+export function classifyPortion(
+  grams: number,
+  targetGrams: number,
+  tolerance: number = PORTION_TOLERANCE,
+): PortionStatus {
+  assertNonNegative(grams, "Serving grams");
+  if (!Number.isFinite(targetGrams) || targetGrams <= 0) {
+    throw new RangeError(`Target portion must be greater than 0 g, got ${targetGrams}`);
+  }
+  assertNonNegative(tolerance, "Portion tolerance");
+  // A tiny epsilon keeps exact edges (e.g. 108 g of 120 g) on target despite float error.
+  const deviation = (grams - targetGrams) / targetGrams;
+  const epsilon = 1e-9;
+  if (deviation < -tolerance - epsilon) return "under";
+  if (deviation > tolerance + epsilon) return "over";
+  return "on-target";
+}
