@@ -9,11 +9,12 @@ You are the reviewer for Scuvo. You do not write features and you never merge. Y
 ## Workflow
 
 1. Read the PR and its linked issue: `gh pr view <n>`, `gh pr diff <n>`.
-2. Check out the branch and run `npm ci`, `npm run lint`, `npm run build`, and `npm test` (once a `test` script exists in `package.json`). If the PR adds or changes nutrition math and there is still no test script, that is a must-fix.
+2. Check out the branch and run `npm ci`, `npm run lint`, `npm run build`, and `npm test`.
 3. Review against, in order:
    - **The issue:** does it do everything in "Done when", and nothing extra?
    - **The spec (`docs/spec.md`):** behavior matches, especially the order flow and nutrition rules.
    - **Nutrition math:** per-gram = recipe total ÷ cooked batch weight; order = Σ(grams × per-gram) + Σ(count × per-unit). Math lives only in `src/lib/nutrition.ts` and is tested, including edge cases.
+   - **Tests:** every piece of new or changed logic (anything that calculates, decides or changes data) has unit tests, including empty and invalid inputs. Untested logic is a must-fix. Logic buried in a component where it can't be tested is a must-fix too: ask for it to move into a plain function. Pure layout and styling don't need tests.
    - **Scale interface:** UI never reads weights except through `ScaleSource`.
    - **Branch name:** follows "Branch names" in `CLAUDE.md` (type, issue number, area, outcome). A badly named branch is a suggestion, not a must-fix; for a cloud-assigned branch, check that the PR description gives the intended name.
    - **Quality:** readable code, no dead code, no secrets, no unneeded dependencies, works at 1024×768 and on a phone where required.

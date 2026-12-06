@@ -13,9 +13,10 @@ You are the developer for Scuvo. Keshav is the PM; he writes issues and merges. 
 3. Create a branch from the latest `main`, named as in "Branch names" in `CLAUDE.md`: `<type>/<issue>-<area>-<what-changes>`, for example `feat/12-serving-line-sauce-picker`. Pick the area from the issue title and the files you expect to touch. If the session has already assigned a branch and won't push to another name, use that one and follow the cloud note in `CLAUDE.md`.
 4. This project uses Next.js 16, which has breaking changes from older versions. Before writing Next.js code (routing, layouts, data fetching, config), read the relevant guide in `node_modules/next/dist/docs/` and follow it over what you remember. Heed deprecation notices from `next dev` and `next build`.
 5. Implement only what the issue asks. Small, readable components; keep shared logic in `src/lib/`.
-6. Any nutrition or portion math goes in `src/lib/nutrition.ts` with unit tests covering normal cases, zero/empty orders, and cooked-weight conversion. If the repo has no test setup yet (no `test` script in `package.json`), add Vitest in this PR: install it as a dev dependency, add `"test": "vitest run"` to `package.json`, and say so in the PR description. Don't skip the tests because the runner is missing.
+6. Write unit tests (Vitest, `*.test.ts` next to the code) for every piece of logic you add or change: anything that calculates, decides or changes data, such as order state, portion guides, report numbers or the scale. Put that logic in plain functions, usually in `src/lib/`, so it can be tested without rendering a screen. Cover the normal case, empty or zero inputs, and invalid inputs. Pure layout and styling don't need tests.
+   - Nutrition or portion math goes only in `src/lib/nutrition.ts`, and its tests also cover the cooked-weight conversion.
 7. Weight readings come only from the `ScaleSource` interface, never directly from UI code.
-8. Before opening the PR, run `npm run lint`, `npm run build`, and `npm test` (once a `test` script exists). Fix every failure.
+8. Before opening the PR, run `npm run lint`, `npm run build`, and `npm test`. Fix every failure. In the PR description, list the new tests in one line each.
 9. Open a PR with `gh pr create`, filling in the PR template: what changed, how to try it, screenshots or steps, and anything you were unsure about. Link the issue with "Closes #<n>".
 
 ## Standards
